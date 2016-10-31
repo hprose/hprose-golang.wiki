@@ -565,7 +565,7 @@ Fa9{u#s8"MethodC1"s8"MethodC2"s17"FooField_MethodA1"s17"BarField_MethodA1"s17"Ba
 ## AddMissingMethod 方法
 
 ```go
-type MissingMethod func(name string, args []reflect.Value, context Context) []reflect.Value
+type MissingMethod func(name string, args []reflect.Value, context Context) ([]reflect.Value, error)
 ```
 
 ```go
@@ -600,21 +600,17 @@ func newHproseProxy() *HproseProxy {
 	return proxy
 }
 
-func (proxy *HproseProxy) MissingMethod(
-	name string, args []reflect.Value, context rpc.Context) []reflect.Value {
-	result, err := proxy.client.Invoke(name, args, &rpc.InvokeSettings{
+func (proxy *HproseProxy) Proxy(
+	name string, args []reflect.Value, context rpc.Context) ([]reflect.Value, error) {
+	return proxy.client.Invoke(name, args, &rpc.InvokeSettings{
 		Mode:        rpc.Raw,
-		ResultTypes: []reflect.Type{reflect.TypeOf((*interface{})(nil)).Elem()},
+		ResultTypes: []reflect.Type{reflect.TypeOf(([]byte)(nil))},
 	})
-	if err != nil {
-		panic(err)
-	}
-	return result
 }
 
 func main() {
 	service := rpc.NewHTTPService()
-	service.AddMissingMethod(newHproseProxy().MissingMethod, rpc.Options{Mode: rpc.Raw})
+	service.AddMissingMethod(newHproseProxy().Proxy, rpc.Options{Mode: rpc.Raw})
 	http.ListenAndServe(":8080", service)
 }
 ```
