@@ -60,7 +60,7 @@ package main
 import (
 	"runtime"
 
-	"github.com/hprose/hprose-golang/rpc"
+	rpc "github.com/hprose/hprose-golang/rpc/fasthttp"
 	"github.com/valyala/fasthttp"
 )
 
@@ -79,6 +79,8 @@ func main() {
 对比上面两个服务，我们发现服务函数（方法）的编写和发布上是没有区别的，区别只在于创建服务器所使用的构造函数和启动服务器所使用的库。
 
 上面的例子发布的是单个的函数，实际上不仅仅可以发布单个的函数，还可以同时发布多个函数，多个方法，多个结构体对象等等，后面我们会详细介绍这些。这里以发布 `hello` 函数为例，目的是为了突出创建服务器这个重点。
+
+注意 `import` 的路径是有所不同的。
 
 ## 创建 TCP 服务器
 
@@ -149,7 +151,7 @@ import (
 	"net/http"
 	"runtime"
 
-	"github.com/hprose/hprose-golang/rpc"
+	rpc "github.com/hprose/hprose-golang/rpc/websocket"
 )
 
 func hello(name string) string {
@@ -165,6 +167,8 @@ func main() {
 ```
 
 这个跟 HTTP 服务器的创建很类似，而且这个 WebSocket 的 hprose 服务器，同时也是一个 HTTP 的 hprose 服务器，它可以同时接受 HTTP 和 WebSocket 的 hprose 客户端请求。
+
+注意 `import` 的路径是有所不同的。
 
 ## 跟 gin 框架结合
 
@@ -193,7 +197,7 @@ func main() {
 }
 ```
 
-WebSocket 服务器跟上面的写法类似，只要把 `rpc.NewHTTPService()` 换成 `rpc.NewWebSocketService()` 就可以了，其它代码都不需要修改。
+WebSocket 服务器跟上面的写法类似，只要把 `rpc.NewHTTPService()` 换成 `rpc.NewWebSocketService()` 就可以了，另外注意修改一下导入包的路径。
 
 ## 跟 echo 框架结合
 
@@ -219,7 +223,7 @@ func main() {
 }
 ```
 
-WebSocket 服务器跟上面的写法类似，只要把 `rpc.NewHTTPService()` 换成 `rpc.NewWebSocketService()` 就可以了，其它代码都不需要修改。
+WebSocket 服务器跟上面的写法类似，只要把 `rpc.NewHTTPService()` 换成 `rpc.NewWebSocketService()` 就可以了。另外注意修改一下导入包的路径。
 
 ## 跟 beego 框架结合
 
@@ -251,7 +255,7 @@ func main() {
 package main
 
 import (
-	"github.com/hprose/hprose-golang/rpc"
+	rpc "github.com/hprose/hprose-golang/rpc/fasthttp"
 	"github.com/kataras/iris"
 )
 
@@ -269,7 +273,7 @@ func main() {
 }
 ```
 
-跟 gin 和 echo 不同，iris 是基于 fasthttp 的，所以这里创建的是 `FastHTTPService`。
+跟 gin 和 echo 不同，iris 是基于 fasthttp 的，所以这里创建的是 `FastHTTPService`。注意导入包的路径。
 
 ## Socket 服务器的启动与关闭
 
