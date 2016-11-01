@@ -45,7 +45,6 @@ func hello(name string) string {
 }
 
 func main() {
-	runtime.GOMAXPROCS(runtime.NumCPU())
 	service := rpc.NewHTTPService()
 	service.AddFunction("hello", hello)
 	http.ListenAndServe(":8080", service)
@@ -69,7 +68,6 @@ func hello(name string) string {
 }
 
 func main() {
-	runtime.GOMAXPROCS(runtime.NumCPU())
 	service := rpc.NewFastHTTPService()
 	service.AddFunction("hello", hello)
 	fasthttp.ListenAndServe(":8080", service.ServeFastHTTP)
@@ -98,7 +96,6 @@ func hello(name string) string {
 }
 
 func main() {
-	runtime.GOMAXPROCS(runtime.NumCPU())
 	server := rpc.NewTCPServer("tcp4://0.0.0.0:4321/")
 	server.AddFunction("hello", hello)
 	server.Start()
@@ -133,7 +130,6 @@ func hello(name string) string {
 }
 
 func main() {
-	runtime.GOMAXPROCS(runtime.NumCPU())
 	server := rpc.NewUnixServer("unix:/tmp/my.sock")
 	server.AddFunction("hello", hello)
 	server.Start()
@@ -159,7 +155,6 @@ func hello(name string) string {
 }
 
 func main() {
-	runtime.GOMAXPROCS(runtime.NumCPU())
 	service := rpc.NewWebSocketService()
 	service.AddFunction("hello", hello)
 	http.ListenAndServe(":8080", service)
