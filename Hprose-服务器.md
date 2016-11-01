@@ -221,6 +221,30 @@ func main() {
 
 WebSocket 服务器跟上面的写法类似，只要把 `rpc.NewHTTPService()` 换成 `rpc.NewWebSocketService()` 就可以了，其它代码都不需要修改。
 
+## 跟 beego 框架结合
+
+```go
+package main
+
+import (
+	"github.com/astaxie/beego"
+	"github.com/hprose/hprose-golang/rpc"
+)
+
+func hello(name string) string {
+	return "Hello " + name + "!"
+}
+
+func main() {
+	service := rpc.NewHTTPService()
+	service.AddFunction("hello", hello)
+	beego.Handler("/hello", service)
+	beego.Run()
+}
+```
+
+发布 WebSocket 服务的方式，跟 gin 和 echo 一样。
+
 ## 跟 iris 框架结合
 
 ```go
