@@ -21,9 +21,6 @@ WebSocket 客户端支持跟 ws、wss 绑定的 hprose 服务器通讯。
 特化的构造器函数有下面几个：
 
 ```go
-func NewFastHTTPClient(uri ...string) (client *FastHTTPClient)
-```
-```go
 func NewHTTPClient(uri ...string) (client *HTTPClient)
 ```
 ```go
@@ -33,10 +30,13 @@ func NewTCPClient(uri ...string) (client *TCPClient)
 func NewUnixClient(uri ...string) (client *UnixClient)
 ```
 ```go
+func NewFastHTTPClient(uri ...string) (client *FastHTTPClient)
+```
+```go
 func NewWebSocketClient(uri ...string) (client *WebSocketClient)
 ```
 
-他们分别返回 fasthttp 客户端、net/http 客户端、TCP 客户端、Unix Socket 客户端和 WebSocket 客户端。
+他们分别返回 net/http 客户端、TCP 客户端、Unix Socket 客户端、fasthttp 客户端和 WebSocket 客户端。
 
 这几个客户端的结构体对象指针都实现了 `Client` 接口。
 
@@ -50,6 +50,8 @@ func NewWebSocketClient(uri ...string) (client *WebSocketClient)
 
 对于 WebSocket 客户端，只接受 `ws` 和 `wss` 开头的地址。
 
+其中 fasthttp 和 WebSocket 客户端已经移动到 rpc/fasthttp 和 rpc/websocket 目录下。
+
 ## 使用工厂构造器函数创建客户端
 
 ```go
@@ -62,14 +64,29 @@ func NewClient(uri ...string) Client
 
 如果指定的是 `http`、`https` 的地址，默认情况下是返回 net/http 的客户端。
 
-你可以使用 `UseFastHTTPClient` 方法来切换为返回 fasthttp 的客户端，例如：
+你可以使用 `import _ "github.com/hprose/hprose-golang/rpc/fasthttp"` 方式来初始化 fasthttp 的客户端，例如：
 
 ```go
-	rpc.UseFastHTTPClient()
-	client := rpc.NewClient("http://127.0.0.1:8080/")
+import (
+	"github.com/hprose/hprose-golang/rpc"
+	_ "github.com/hprose/hprose-golang/rpc/fasthttp"
+)
+
+client := rpc.NewClient("http://127.0.0.1:8080/")
 ```
 
 使用 fasthttp 客户端会比使用 net/http 快很多。
+
+使用 WebSocket 客户端时，也需要使用 `import _ "github.com/hprose/hprose-golang/rpc/websocket"` 方式来初始化 WebSocket 的客户端，例如：
+
+```go
+import (
+	"github.com/hprose/hprose-golang/rpc"
+	_ "github.com/hprose/hprose-golang/rpc/websocket"
+)
+
+client := rpc.NewClient("ws://127.0.0.1:8080/")
+```
 
 # 客户端事件
 
@@ -606,13 +623,17 @@ type HelloService struct {
 
 `HTTPClient` 和 `FastHTTPClient` 结构体指针上定义了如下字段和方法。
 
-## MaxConcurrentRequests 字段
-
-该字段表示最大并发请求数，当并发请求超过该设置之后，后面的请求将会排队等待。该设置默认值为 `10`。
-
 ## Header 字段
 
 用来设置自定义的 HTTP 头信息。
+
+## MaxConcurrentRequests 方法
+
+该方法返回最大并发请求数。
+
+## SetMaxConcurrentRequests 方法
+
+该方法用于设置最大并发请求数，当并发请求超过该设置之后，后面的请求将会排队等待。该设置默认值为 `10`。
 
 ## KeepAlive 方法
 
@@ -708,10 +729,14 @@ type HelloService struct {
 
 `WebSocketClient` 结构体指针上只有如下两个可设置的字段：
 
-## MaxConcurrentRequests 字段
-
-该字段表示最大并发请求数，当并发请求超过该设置之后，后面的请求将会排队等待。该设置默认值为 `10`。
-
 ## Header 字段
 
 用来设置自定义的 HTTP 头信息。
+
+## MaxConcurrentRequests 方法
+
+该方法返回最大并发请求数。
+
+## SetMaxConcurrentRequests 方法
+
+该方法用于设置最大并发请求数，当并发请求超过该设置之后，后面的请求将会排队等待。该设置默认值为 `10`。
