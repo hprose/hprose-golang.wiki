@@ -185,12 +185,14 @@ func main() {
 	service := rpc.NewHTTPService()
 	service.AddFunction("hello", hello)
 	router := gin.Default()
-	router.Any("/hello", func(c *gin.Context) {
+	router.Any("/path", func(c *gin.Context) {
 		service.ServeHTTP(c.Writer, c.Request)
 	})
 	router.Run(":8080")
 }
 ```
+
+上面代码中的 `"/path"` 可以是任意你希望发布 hprose 服务的路径，一个入口，所有的 Hprose 服务都从这里开始。
 
 WebSocket 服务器跟上面的写法类似，只要把 `rpc.NewHTTPService()` 换成 `rpc.NewWebSocketService()` 就可以了，另外注意修改一下导入包的路径。
 
@@ -212,10 +214,12 @@ func main() {
 	service := rpc.NewHTTPService()
 	service.AddFunction("hello", hello)
 	e := echo.New()
-	e.Any("/hello", echo.WrapHandler(service))
+	e.Any("/path", echo.WrapHandler(service))
 	e.Start(":8080")
 }
 ```
+
+上面代码中的 `"/path"` 可以是任意你希望发布 hprose 服务的路径，一个入口，所有的 Hprose 服务都从这里开始。
 
 WebSocket 服务器跟上面的写法类似，只要把 `rpc.NewHTTPService()` 换成 `rpc.NewWebSocketService()` 就可以了。另外注意修改一下导入包的路径。
 
@@ -236,7 +240,7 @@ func hello(name string) string {
 func main() {
 	service := rpc.NewHTTPService()
 	service.AddFunction("hello", hello)
-	beego.Handler("/hello", service)
+	beego.Handler("/path", service)
 	beego.Run()
 }
 ```
@@ -260,7 +264,7 @@ func hello(name string) string {
 func main() {
 	service := rpc.NewFastHTTPService()
 	service.AddFunction("hello", hello)
-	iris.Any("/hello", func(c *iris.Context) {
+	iris.Any("/path", func(c *iris.Context) {
 		service.ServeFastHTTP(c.RequestCtx)
 	})
 	iris.Listen(":8080")
