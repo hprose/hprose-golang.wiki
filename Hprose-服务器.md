@@ -35,7 +35,6 @@ package main
 
 import (
 	"net/http"
-	"runtime"
 
 	"github.com/hprose/hprose-golang/rpc"
 )
@@ -57,8 +56,6 @@ func main() {
 package main
 
 import (
-	"runtime"
-
 	rpc "github.com/hprose/hprose-golang/rpc/fasthttp"
 	"github.com/valyala/fasthttp"
 )
@@ -86,8 +83,6 @@ func main() {
 package main
 
 import (
-	"runtime"
-
 	"github.com/hprose/hprose-golang/rpc"
 )
 
@@ -120,8 +115,6 @@ func main() {
 package main
 
 import (
-	"runtime"
-
 	"github.com/hprose/hprose-golang/rpc"
 )
 
@@ -145,7 +138,6 @@ package main
 
 import (
 	"net/http"
-	"runtime"
 
 	rpc "github.com/hprose/hprose-golang/rpc/websocket"
 )
