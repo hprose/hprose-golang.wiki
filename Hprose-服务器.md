@@ -461,6 +461,12 @@ type Foobar struct {
 	FooField Foo
 	BarField *Bar
 }
+
+// MethodC1 ...
+func (Foobar) MethodC1() {}
+
+// MethodC2 ...
+func (*Foobar) MethodC2() {}
 ```
 
 现在我们用 http 方式来发布：
