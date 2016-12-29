@@ -673,7 +673,7 @@ func Marshal(v interface{}) []byte
 func Unmarshal(b []byte, p interface{})
 ```
 
-相当于 `Unmarshal(b, p, true)`。
+相当于 `Unserialize(b, p, true)`。
 
 ## RegisterSliceEncoder 函数
 
