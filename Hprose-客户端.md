@@ -244,7 +244,7 @@ Invoke(string, []reflect.Value, *InvokeSettings) ([]reflect.Value, error)
 
 因为使用该方法进行远程调用时，远程方法参数和返回结果都是 `reflect.Value` 类型的 slice，使用较为麻烦，所以，通常不会直接使用该方法进行远程调用。
 
-该方法的使用方式在 [Hprose 服务器 AddMissingMethod 方法](https://github.com/hprose/hprose-golang/wiki/Hprose-%E6%9C%8D%E5%8A%A1%E5%99%A8#addmissingmethod-%E6%96%B9%E6%B3%95)一节有详细介绍，这里就不在单独举例了。
+该方法的使用方式在 [Hprose 服务器 AddMissingMethod 方法](Hprose-服务器#addmissingmethod-方法)一节有详细介绍，这里就不在单独举例了。
 
 ## 通过 Go 方法异步调用
 
