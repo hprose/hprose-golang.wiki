@@ -433,6 +433,7 @@ func main() {
 	}
 	result, err := testService.Test(args)
 	fmt.Println(len(result), err)
+        result, err := testService.Test(args)
 	fmt.Println(len(result), err)
 	client.Close()
 	server.Close()
