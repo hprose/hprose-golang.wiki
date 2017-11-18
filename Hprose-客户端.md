@@ -593,12 +593,18 @@ func main() {
 
 需要注意，因为是 `time.Duration` 类型的数据，所以它的单位是纳秒。
 
+### JSONCompatible 字段
+
+该字段为 `true` 时，返回结果中的 `map` 类型的默认映射类型改为 `map[string]interface{}`，否则默认映射类型为 `map[interface{}]interface{}`，当你确认你的 `map` 数据是 `JSON` 兼容的，即 `map` 的 `key` 一定是 `string` 类型或者可以转换为 `string` 类型的数据时，可以将该字段设置为 `true`。
+
+该字段默认为 `false`。当使用代理对象调用时，它使用 `jsoncompat` 标记来定义。
+
 ### ResultTypes 字段
 
 该字段用来设置返回值的类型，当该值为 `nil` 时，表示没有返回值。因为 go 支持多结果返回，因此可以设置多个返回值类型。最后的错误类型不包含在这个字段中。
 
 该字段默认为 `nil`。当使用代理对象调用时，它直接通过代理对象结构体中函数字段的返回值类型或回调函数的参数类型来定义。
-
+ 
 ### SetUserData 方法
 
 ```go
