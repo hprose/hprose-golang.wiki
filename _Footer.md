@@ -1,1 +1,1 @@
-_<div align="right">Hprose For Golang 用户手册</div>_
+_<div align="right">Hprose For Goqang 用户手册</div>_
