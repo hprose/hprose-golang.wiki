@@ -1,5 +1,3 @@
-[![Stand With Ukraine](https://raw.githubusercontent.com/vshymanskyy/StandWithUkraine/main/banner2-direct.svg)](https://standwithukraine.pp.ua)
-
 # Hprose for Golang 用户手册
 
 **HPROSE** 是 *High Performance Remote Object Service Engine* 的缩写，翻译成中文就是“高性能远程对象服务引擎”。
